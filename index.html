@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210812">
+<title>Bharat Sweets | Premium Mithai Experience</title>
+<meta name="description" content="Discover Bharat Sweets Nabha – premium Indian sweets, namkeen and celebration boxes.">
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#180711;
+--wine:#300c1b;
+--wine2:#55152e;
+--gold:#e6bd75;
+--cream:#fff5e6;
+--text:#fff9f0;
+--muted:#c5aeb3;
+--card:#351322;
+--green:#16834c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:'DM Sans',sans-serif;
+overflow-x:hidden;
+}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
+img{display:block;width:100%;object-fit:cover}
+.wrap{width:min(1180px,92%);margin:auto}
+.gold{color:var(--gold)}
+.kicker{
+color:var(--gold);
+font-size:12px;
+font-weight:800;
+letter-spacing:3px;
+text-transform:uppercase
+}
+.announcement{
+padding:10px;
+text-align:center;
+background:linear-gradient(90deg,#270813,#6a2339,#270813);
+color:#ffe7bd;
+font-size:12px;
+letter-spacing:2px
+}
+
+/* NAVIGATION */
+header{
+position:sticky;
+top:0;
+z-index:100;
+background:#210b15ed;
+backdrop-filter:blur(18px);
+border-bottom:1px solid #e6bd7533
+}
+nav{
+min-height:76px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px
+}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{
+width:46px;height:46px;
+display:grid;place-items:center;
+border:1px solid var(--gold);
+border-radius:50%;
+color:var(--gold);
+font:700 25px 'Playfair Display';
+box-shadow:0 0 20px #e6bd7530
+}
+.brand strong{
+font:700 21px 'Playfair Display';
+display:block
+}
+.brand small{
+font-size:9px;
+letter-spacing:3px;
+color:var(--gold)
+}
+.navlinks{display:flex;align-items:center;gap:25px}
+.navlinks a{font-size:13px;color:#ead9d8}
+.navlinks a:hover{color:var(--gold)}
+.menu-btn{
+display:none;
+background:none;
+border:1px solid #765064;
+color:white;
+padding:9px 13px;
+font-size:23px
+}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+padding:14px 22px;
+border:1px solid var(--gold);
+border-radius:5px;
+background:linear-gradient(135deg,#f2d69d,#bd8742);
+color:#30101a;
+font-weight:800;
+font-size:13px;
+box-shadow:0 8px 25px #d29d4933;
+transition:.3s
+}
+.btn:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 35px #e6bd7560
+}
+.btn-outline{
+background:transparent;
+color:var(--gold);
+box-shadow:none
+}
+
+/* HERO */
+.hero{
+min-height:660px;
+position:relative;
+display:grid;
+grid-template-columns:1.05fr .95fr;
+align-items:center;
+overflow:hidden;
+background:
+radial-gradient(ellipse at 75% 45%,#76243d66,transparent 55%),
+linear-gradient(120deg,#1b0710,#3a0d20)
+}
+.hero:before{
+content:"";
+position:absolute;
+width:480px;height:480px;
+border:1px solid #e6bd7520;
+border-radius:50%;
+right:5%;top:10%;
+box-shadow:0 0 0 35px #e6bd7508,0 0 0 75px #e6bd7505
+}
+.hero-copy{padding:80px 5vw 80px max(4vw,calc((100vw - 1180px)/2))}
+.hero h1{
+font:700 clamp(43px,6vw,76px)/1.08 'Playfair Display';
+margin:25px 0
+}
+.hero h1 em{color:var(--gold);font-weight:500}
+.hero-copy p{
+max-width:480px;
+color:var(--muted);
+line-height:1.9;
+font-size:15px
+}
+.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:30px}
+.hero-art{
+min-height:560px;
+display:grid;
+place-items:center;
+position:relative;
+perspective:1000px
+}
+.hero-main{
+width:min(90%,510px);
+height:490px;
+border-radius:48% 48% 20px 20px;
+overflow:hidden;
+border:1px solid #e6bd7580;
+transform:rotateY(-9deg) rotateX(3deg);
+box-shadow:25px 30px 80px #0009,0 0 45px #e6bd7525;
+animation:heroFloat 5s ease-in-out infinite
+}
+.hero-main img{height:100%}
+@keyframes heroFloat{
+0%,100%{transform:translateY(0) rotateY(-9deg)}
+50%{transform:translateY(-17px) rotateY(-4deg)}
+}
+.hero-badge{
+position:absolute;
+bottom:12%;
+left:0;
+width:105px;height:105px;
+display:grid;place-items:center;
+text-align:center;
+border-radius:50%;
+background:var(--gold);
+color:#34101b;
+font-weight:800;
+font-size:12px;
+border:7px solid #fff2dc33;
+box-shadow:0 15px 35px #0006
+}
+.hero-tag{
+position:absolute;
+right:5%;
+top:14%;
+padding:13px 18px;
+background:#ffffff14;
+border:1px solid #e6bd7544;
+border-radius:10px;
+backdrop-filter:blur(10px);
+color:var(--gold);
+font-size:12px
+}
+
+/* 3D MOVING SWEET GALLERY */
+.gallery-section{
+padding:95px 0;
+overflow:hidden;
+background:linear-gradient(180deg,#200a14,#32101e,#200a14)
+}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{
+font:600 clamp(32px,5vw,52px) 'Playfair Display';
+margin:15px 0
+}
+.section-title p{
+color:var(--muted);
+font-size:14px;
+line-height:1.8
+}
+.marquee{
+overflow:hidden;
+padding:25px 0 35px;
+perspective:1000px
+}
+.marquee-track{
+display:flex;
+width:max-content;
+gap:22px;
+animation:moveGallery 55s linear infinite
+}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes moveGallery{
+from{transform:translateX(0)}
+to{transform:translateX(-50%)}
+}
+.sweet-card{
+width:245px;
+height:295px;
+position:relative;
+overflow:hidden;
+border-radius:18px;
+border:1px solid #e6bd7555;
+background:#401528;
+transform:rotateY(-7deg);
+transition:.4s;
+box-shadow:0 15px 35px #0006
+}
+.sweet-card:hover{
+transform:rotateY(0) translateY(-13px) scale(1.04);
+box-shadow:0 25px 45px #0009
+}
+.sweet-card img{height:100%;transition:.7s}
+.sweet-card:hover img{transform:scale(1.13)}
+.sweet-card:after{
+content:"";
+position:absolute;
+inset:35% 0 0;
+background:linear-gradient(transparent,#170610eF)
+}
+.sweet-label{
+position:absolute;
+z-index:2;
+bottom:20px;
+left:18px;
+font:600 23px 'Playfair Display';
+color:white
+}
+.sweet-label small{
+display:block;
+font:11px 'DM Sans';
+color:var(--gold);
+margin-top:5px;
+letter-spacing:2px
+}
+
+/* STORY */
+.section{padding:95px 0}
+.story{
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:65px
+}
+.story-img{
+height:430px;
+border-radius:15px;
+overflow:hidden;
+transform:perspective(900px) rotateY(6deg);
+box-shadow:20px 20px 0 #e6bd7520,0 20px 50px #0008
+}
+.story-img img{height:100%}
+.story h2{
+font:600 clamp(32px,4vw,50px)/1.2 'Playfair Display';
+margin:20px 0
+}
+.story p{color:var(--muted);line-height:1.9;margin-bottom:20px}
+
+/* PRODUCT MENU */
+.menu-section{
+background:linear-gradient(180deg,#210a14,#2b0e1b)
+}
+.toolbar{
+display:flex;
+gap:12px;
+flex-wrap:wrap;
+margin:30px 0
+}
+.search,.sort{
+min-height:48px;
+padding:0 15px;
+background:#fff9f0;
+border:1px solid var(--gold);
+border-radius:6px;
+color:#32101c
+}
+.search{flex:1;min-width:200px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{
+padding:11px 15px;
+border:1px solid #82516a;
+border-radius:30px;
+background:transparent;
+color:#f4dce2;
+font-size:12px
+}
+.filter.active,.filter:hover{
+background:var(--gold);
+color:#32101c;
+border-color:var(--gold)
+}
+.products{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px
+}
+.product{
+overflow:hidden;
+border:1px solid #a477623b;
+border-radius:12px;
+background:linear-gradient(145deg,#492036,#260c17);
+transition:.4s;
+transform-style:preserve-3d
+}
+.product:hover{
+transform:perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-10px);
+box-shadow:0 22px 40px #0007,0 0 20px #e6bd7520
+}
+.product img{height:205px;transition:.5s}
+.product:hover img{transform:scale(1.07)}
+.product-info{padding:17px}
+.product-info small{color:var(--gold);font-size:10px;letter-spacing:2px}
+.product-info h3{
+font:600 21px 'Playfair Display';
+margin:10px 0
+}
+.product-info p{
+color:var(--muted);
+font-size:12px;
+line-height:1.6;
+min-height:38px
+}
+.product-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin-top:15px
+}
+.price{color:var(--gold);font-weight:800}
+.add{
+padding:10px 12px;
+border:0;
+border-radius:4px;
+background:var(--gold);
+color:#32101c;
+font-size:11px;
+font-weight:800
+}
+.demo-note{
+padding:15px;
+margin-top:25px;
+background:#e6bd7512;
+border:1px solid #e6bd7533;
+color:#e8d3b5;
+font-size:12px;
+line-height:1.7
+}
+
+/* EXPERIENCE */
+.features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-top:35px
+}
+.feature{
+padding:30px 25px;
+border:1px solid #e6bd753d;
+border-radius:12px;
+background:linear-gradient(145deg,#44172c,#230b15);
+transition:.3s
+}
+.feature:hover{transform:translateY(-8px);box-shadow:0 15px 30px #0005}
+.feature-icon{font-size:35px}
+.feature h3{font:600 22px 'Playfair Display';margin:15px 0}
+.feature p{color:var(--muted);font-size:13px;line-height:1.8}
+
+/* BULK ORDER */
+.bulk-wrap{
+background:linear-gradient(135deg,#4b192d,#250a16);
+border:1px solid #e6bd7544;
+border-radius:18px;
+padding:45px;
+display:grid;
+grid-template-columns:.8fr 1.2fr;
+gap:40px
+}
+.bulk-wrap h2{
+font:600 42px 'Playfair Display';
+margin:18px 0
+}
+.bulk-wrap p{color:var(--muted);line-height:1.8}
+.bulk-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.bulk-form label{font-size:12px;color:var(--gold)}
+.bulk-form input,.bulk-form select,.bulk-form textarea{
+width:100%;
+padding:13px;
+margin-top:8px;
+border:1px solid #a7797355;
+border-radius:5px;
+background:#fff8ef;
+color:#32101c
+}
+.wide{grid-column:1/-1}
+
+/* VISIT */
+.visit{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:45px;
+align-items:center
+}
+.visit h2{
+font:600 48px 'Playfair Display';
+margin:20px 0
+}
+.visit p,.visit address{color:var(--muted);line-height:1.9;font-style:normal}
+.visit img{
+height:360px;
+border-radius:14px;
+box-shadow:15px 15px 0 #e6bd7522
+}
+
+/* FOOTER */
+footer{
+padding:45px 0;
+background:#10050b;
+border-top:1px solid #e6bd7533
+}
+.footer-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap
+}
+.footer-inner p{color:var(--muted);font-size:12px}
+
+/* CART */
+.cart-count{
+background:var(--gold);
+color:#2c0b17;
+border-radius:50%;
+min-width:20px;
+height:20px;
+display:inline-grid;
+place-items:center
+}
+.backdrop{
+position:fixed;inset:0;
+z-index:200;
+background:#000b
+}
+.drawer{
+position:fixed;
+z-index:201;
+right:0;top:0;
+width:min(420px,100%);
+height:100dvh;
+padding:25px;
+background:#2a0b17;
+transform:translateX(105%);
+transition:.35s;
+display:flex;
+flex-direction:column
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center}
+.drawer h2{font:600 30px 'Playfair Display';margin:12px 0}
+.close{padding:8px 12px;background:transparent;color:white;border:1px solid var(--gold)}
+.cart-items{flex:1;overflow:auto;margin-top:20px}
+.cart-row{
+padding:15px 0;
+border-bottom:1px solid #ffffff22;
+display:flex;justify-content:space-between;gap:10px
+}
+.cart-row strong{color:var(--gold)}
+.qty{display:flex;gap:12px;align-items:center;margin-top:10px}
+.qty button{width:28px;height:28px;background:var(--gold);border:0}
+.total{padding:20px 0;border-top:1px solid #ffffff33}
+.total p{display:flex;justify-content:space-between;margin-bottom:15px}
+.whatsapp-float{
+position:fixed;
+right:20px;bottom:20px;
+z-index:150;
+width:58px;height:58px;
+border:0;border-radius:50%;
+background:#16834c;
+color:white;
+font-size:27px;
+box-shadow:0 8px 25px #0008
+}
+.hidden{display:none!important}
+
+@media(max-width:850px){
+.navlinks{
+display:none;
+position:absolute;
+top:76px;left:0;right:0;
+padding:25px;
+background:#210b15;
+border-bottom:1px solid var(--gold);
+flex-direction:column;
+align-items:stretch
+}
+.navlinks.open{display:flex}
+.menu-btn{display:block}
+.hero{grid-template-columns:1fr}
+.hero-copy{padding:65px 5% 20px}
+.hero-art{min-height:430px}
+.hero-main{height:390px;width:80%}
+.hero-badge{left:5%}
+.story,.visit,.bulk-wrap{grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+.announcement{font-size:9px}
+.brand strong{font-size:17px}
+.hero h1{font-size:45px}
+.hero-art{min-height:350px}
+.hero-main{height:320px}
+.section{padding:65px 0}
+.products{gap:10px}
+.product img{height:145px}
+.product-info{padding:12px}
+.product-info h3{font-size:17px}
+.product-bottom{align-items:flex-start;flex-direction:column}
+.features{grid-template-columns:1fr}
+.bulk-wrap{padding:22px}
+.bulk-form{grid-template-columns:1fr}
+.wide{grid-column:auto}
+.visit h2{font-size:38px}
+.sweet-card{width:205px;height:255px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+✦ A LITTLE SWEETNESS GOES A LONG WAY · NABHA, PUNJAB ✦
+</div>
+
+<header>
+<nav class="wrap">
+<a class="brand" href="#home">
+<span class="logo">भ</span>
+<span><strong>Bharat Sweets</strong><small>EST. NABHA · PUNJAB</small></span>
+</a>
+<button class="menu-btn" id="menuBtn">☰</button>
+<div class="navlinks" id="navlinks">
+<a href="#home">Home</a>
+<a href="#gallery">Gallery</a>
+<a href="#menu">Menu</a>
+<a href="#experience">Experience</a>
+<a href="#visit">Visit</a>
+<button class="btn" id="openCart">My Basket <span class="cart-count" id="cartCount">0</span></button>
+</div>
+</nav>
+</header>
+
+<main id="home">
+
+<section class="hero">
+<div class="hero-copy">
+<span class="kicker">THE ART OF INDIAN SWEETS</span>
+<h1>Make Every Moment <em>A Little Sweeter.</em></h1>
+<p>Discover the joy of traditional Indian mithai with a modern touch. From everyday cravings to unforgettable celebrations, make every moment special with Bharat Sweets.</p>
+<div class="hero-actions">
+<a class="btn" href="#menu">Explore Collection ↗</a>
+<a class="btn btn-outline" href="#gallery">Discover Sweets</a>
+</div>
+</div>
+<div class="hero-art">
+<div class="hero-main">
+<img src="https://images.unsplash.com/photo-1667185487460-b303881b2bb9?auto=format&fit=crop&w=1100&q=90" alt="Indian sweets">
+</div>
+<div class="hero-badge">MADE<br>FOR<br>SHARING ✦</div>
+<div class="hero-tag">✦ PREMIUM SWEET MOMENTS</div>
+</div>
+</section>
+
+<!-- 15 SWEET AUTO MOVING GALLERY -->
+<section class="gallery-section" id="gallery">
+<div class="section-title wrap">
+<span class="kicker">A VISUAL FEAST</span>
+<h2>Explore Our <span class="gold">Sweet Universe</span></h2>
+<p>15 delicious inspirations. One beautiful celebration of Indian sweets.</p>
+</div>
+
+<div class="marquee">
+<div class="marquee-track" id="galleryTrack"></div>
+</div>
+</section>
+
+<section class="section wrap story">
+<div class="story-img">
+<img src="https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?auto=format&fit=crop&w=1000&q=85" alt="Indian dessert">
+</div>
+<div>
+<span class="kicker">OUR SWEET STORY</span>
+<h2>Tradition Meets <span class="gold">Modern Taste.</span></h2>
+<p>Some flavours are more than just sweets. They are memories, celebrations, family gatherings and little moments of happiness.</p>
+<p>At Bharat Sweets, explore a sample collection inspired by India's beautiful mithai culture.</p>
+<a href="#menu" class="btn">Discover Our Menu ↗</a>
+</div>
+</section>
+
+<section class="section menu-section" id="menu">
+<div class="wrap">
+<div class="section-title">
+<span class="kicker">THE SWEET COLLECTION</span>
+<h2>Find Your <span class="gold">Favourite.</span></h2>
+<p>Explore mithai, namkeen, snacks and gifting ideas.</p>
+</div>
+
+<div class="toolbar">
+<input class="search" id="search" placeholder="Search sweets..." type="search">
+<div class="filters" id="filters"></div>
+<select class="sort" id="sort">
+<option value="featured">Featured</option>
+<option value="name">Name A-Z</option>
+<option value="low">Price Low-High</option>
+<option value="high">Price High-Low</option>
+</select>
+</div>
+
+<div class="products" id="products"></div>
+<p class="demo-note">Note: This is a sample digital catalogue. Product availability, photographs, prices and weights are illustrative. Please confirm the actual menu and prices with Bharat Sweets before ordering.</p>
+</div>
+</section>
+
+<section class="section wrap" id="experience">
+<div class="section-title">
+<span class="kicker">THE EXPERIENCE</span>
+<h2>Made For <span class="gold">Every Celebration.</span></h2>
+<p>Sweet moments deserve a special touch.</p>
+</div>
+<div class="features">
+<div class="feature">
+<div class="feature-icon">🍬</div>
+<h3>Sweet Collection</h3>
+<p>Explore classic Indian mithai and delicious sample selections.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🎁</div>
+<h3>Celebration Gifting</h3>
+<p>Discover gifting inspiration for festivals, weddings and special days.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">✨</div>
+<h3>Easy Enquiries</h3>
+<p>Build your basket and send your order enquiry directly on WhatsApp.</p>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap bulk-wrap">
+<div>
+<span class="kicker">SPECIAL CELEBRATIONS</span>
+<h2>Make Your Event <span class="gold">Sweeter.</span></h2>
+<p>Planning a wedding, festival, family gathering or corporate event? Share your requirements with Bharat Sweets.</p>
+</div>
+<form class="bulk-form" id="bulkForm">
+<label>Your Name *
+<input name="name" required minlength="2" placeholder="Enter your name">
+</label>
+<label>Mobile Number *
+<input name="mobile" required pattern="[0-9+ ()-]{8,18}" placeholder="Mobile number">
+</label>
+<label>Occasion
+<select name="occasion">
+<option>Wedding</option>
+<option>Festival</option>
+<option>Family Gathering</option>
+<option>Corporate Gifting</option>
+<option>Other</option>
+</select>
+</label>
+<label>Event Date
+<input type="date" name="date">
+</label>
+<label class="wide">Your Requirements *
+<textarea name="details" required minlength="8" placeholder="Tell us about your requirements..."></textarea>
+</label>
+<button class="btn wide" type="submit">Send Bulk Enquiry ↗</button>
+</form>
+</div>
+</section>
+
+<section class="section wrap visit" id="visit">
+<div>
+<span class="kicker">COME VISIT US</span>
+<h2>Your Sweet <span class="gold">Destination.</span></h2>
+<p>We welcome you to explore Bharat Sweets in Nabha, Punjab.</p>
+<br>
+<address>
+Cinema Road, Batta Bagh Colony<br>
+Nabha, Punjab 147201<br>
+India
+</address>
+<br>
+<a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.mappls.com/place-bharat+sweets-cinema+road-batta+bagh+colony-nabha-punjab-147201-UKWF40">Get Directions ↗</a>
+</div>
+<img src="https://images.unsplash.com/photo-1667185487460-b303881b2bb9?auto=format&fit=crop&w=1000&q=85" alt="Indian sweets">
+</section>
+
+</main>
+
+<footer>
+<div class="wrap footer-inner">
+<div class="brand">
+<span class="logo">भ</span>
+<span><strong>Bharat Sweets</strong><small>EST. NABHA · PUNJAB</small></span>
+</div>
+<p>© <span id="year"></span> Bharat Sweets · Nabha, Punjab</p>
+<a href="#home" class="gold">Back to top ↑</a>
+</div>
+</footer>
+
+<button class="whatsapp-float" id="floatingWhatsApp" aria-label="WhatsApp">✆</button>
+
+<div class="backdrop hidden" id="backdrop"></div>
+<aside class="drawer" id="drawer">
+<div class="drawer-head">
+<div><span class="kicker">YOUR SELECTION</span><h2>My Basket</h2></div>
+<button class="close" id="closeCart">✕</button>
+</div>
+<p style="color:var(--muted);font-size:12px">Sample basket · Illustrative prices</p>
+<div class="cart-items" id="cartItems"></div>
+<div class="total">
+<p><strong>Sample Subtotal</strong><strong class="gold" id="total">₹0</strong></p>
+<button class="btn" style="width:100%" id="checkout">Enquire on WhatsApp ↗</button>
+</div>
+</aside>
+
+<script>
+"use strict";
+
+const PHONE="919814341768";
+
+const galleryItems=[
+["Kaju Katli","https://images.unsplash.com/photo-1667185487460-b303881b2bb9?auto=format&fit=crop&w=650&q=85"],
+["Gulab Jamun","https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?auto=format&fit=crop&w=650&q=85"],
+["Besan Ladoo","https://loremflickr.com/650/700/indian,sweets?lock=11"],
+["Rasgulla","https://loremflickr.com/650/700/indian,dessert?lock=12"],
+["Soan Papdi","https://loremflickr.com/650/700/indian,sweet?lock=13"],
+["Jalebi","https://loremflickr.com/650/700/jalebi,indian?lock=14"],
+["Milk Cake","https://loremflickr.com/650/700/milk,cake,dessert?lock=15"],
+["Motichoor Ladoo","https://loremflickr.com/650/700/ladoo,indian?lock=16"],
+["Kaju Roll","https://loremflickr.com/650/700/cashew,dessert?lock=17"],
+["Rasmalai","https://loremflickr.com/650/700/rasmalai?lock=18"],
+["Peda","https://loremflickr.com/650/700/indian,peda?lock=19"],
+["Barfi","https://loremflickr.com/650/700/barfi,indian?lock=20"],
+["Imarti","https://loremflickr.com/650/700/imarti?lock=21"],
+["Kalakand","https://loremflickr.com/650/700/kalakand?lock=22"],
+["Sweet Box","https://loremflickr.com/650/700/indian,sweets,box?lock=23"]
+];
+
+const track=document.getElementById("galleryTrack");
+const galleryCards=galleryItems.map(([name,image])=>`
+<article class="sweet-card">
+<img src="${image}" alt="${name}" loading="lazy">
+<div class="sweet-label">${name}<small>BHARAT SWEETS ✦</small></div>
+</article>`).join("");
+track.innerHTML=galleryCards+galleryCards;
+
+const products=[
+{id:"kaju",name:"Kaju Katli",cat:"Mithai",price:550,weight:"500 g",desc:"A delicate cashew sweet.",img:galleryItems[0][1],featured:true},
+{id:"gulab",name:"Gulab Jamun",cat:"Mithai",price:240,weight:"500 g",desc:"A classic syrup-soaked dessert.",img:galleryItems[1][1],featured:true},
+{id:"ladoo",name:"Besan Ladoo",cat:"Mithai",price:360,weight:"500 g",desc:"A golden traditional favourite.",img:galleryItems[2][1]},
+{id:"rasgulla",name:"Rasgulla",cat:"Mithai",price:260,weight:"500 g",desc:"A soft and spongy sweet.",img:galleryItems[3][1]},
+{id:"soan",name:"Soan Papdi",cat:"Mithai",price:220,weight:"500 g",desc:"A light flaky sweet.",img:galleryItems[4][1]},
+{id:"jalebi",name:"Jalebi",cat:"Snacks",price:180,weight:"500 g",desc:"A crispy syrupy favourite.",img:galleryItems[5][1]},
+{id:"milk",name:"Milk Cake",cat:"Mithai",price:420,weight:"500 g",desc:"A rich milk-based sweet.",img:galleryItems[6][1]},
+{id:"motichoor",name:"Motichoor Ladoo",cat:"Mithai",price:390,weight:"500 g",desc:"A festive ladoo favourite.",img:galleryItems[7][1]},
+{id:"kajuroll",name:"Kaju Roll",cat:"Mithai",price:580,weight:"500 g",desc:"A cashew-based sweet.",img:galleryItems[8][1]},
+{id:"rasmalai",name:"Rasmalai",cat:"Mithai",price:320,weight:"500 g",desc:"A creamy dessert.",img:galleryItems[9][1]},
+{id:"peda",name:"Peda",cat:"Mithai",price:300,weight:"500 g",desc:"A traditional milk sweet.",img:galleryItems[10][1]},
+{id:"barfi",name:"Barfi",cat:"Mithai",price:350,weight:"500 g",desc:"A classic Indian sweet.",img:galleryItems[11][1]},
+{id:"imarti",name:"Imarti",cat:"Snacks",price:200,weight:"500 g",desc:"A traditional syrupy treat.",img:galleryItems[12][1]},
+{id:"namkeen",name:"Namkeen Mix",cat:"Namkeen",price:180,weight:"400 g",desc:"A savoury snack mix.",img:"https://loremflickr.com/650/700/indian,namkeen?lock=24"},
+{id:"gift",name:"Celebration Box",cat:"Gifts",price:799,weight:"Sample box",desc:"An example assortment for gifting.",img:galleryItems[14][1]}
+];
+
+const cart=new Map();
+let category="All";
+
+const money=n=>new Intl.NumberFormat("en-IN",{
+style:"currency",currency:"INR",maximumFractionDigits:0
+}).format(n);
+
+function whatsapp(message){
+window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(message),"_blank");
+}
+
+function renderFilters(){
+const cats=["All",...new Set(products.map(p=>p.cat))];
+document.getElementById("filters").innerHTML=cats.map(c=>
+`<button class="filter ${category===c?"active":""}" data-filter="${c}">${c}</button>`
+).join("");
+}
+
+function renderProducts(){
+const q=document.getElementById("search").value.toLowerCase().trim();
+const sort=document.getElementById("sort").value;
+let list=products.filter(p=>
+(category==="All"||p.cat===category)&&
+(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q)
+);
+if(sort==="name")list.sort((a,b)=>a.name.localeCompare(b.name));
+if(sort==="low")list.sort((a,b)=>a.price-b.price);
+if(sort==="high")list.sort((a,b)=>b.price-a.price);
+if(sort==="featured")list.sort((a,b)=>Number(!!b.featured)-Number(!!a.featured));
+
+document.getElementById("products").innerHTML=list.length?list.map(p=>`
+<article class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy">
+<div class="product-info">
+<small>${p.cat.toUpperCase()} · SAMPLE</small>
+<h3>${p.name}</h3>
+<p>${p.desc}<br>${p.weight} · Demo</p>
+<div class="product-bottom">
+<span class="price">${money(p.price)}</span>
+<button class="add" data-add="${p.id}">+ Add</button>
+</div>
+</div>
+</article>`).join(""):"<p>No products found.</p>";
+}
+
+function renderCart(){
+const entries=[...cart.entries()];
+const count=entries.reduce((s,[,q])=>s+q,0);
+const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id===id).price*q,0);
+document.getElementById("cartCount").textContent=count;
+document.getElementById("total").textContent=money(total);
+document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{
+const p=products.find(x=>x.id===id);
+return `<div class="cart-row">
+<div><strong>${p.name}</strong><br><small>${money(p.price)} · ${p.weight}</small>
+<div class="qty">
+<button data-qty="-1" data-id="${id}">−</button>
+<span>${q}</span>
+<button data-qty="1" data-id="${id}">+</button>
+</div></div>
+<strong>${money(p.price*q)}</strong>
+</div>`;
+}).join(""):"<p style='color:var(--muted)'>Your basket is empty.</p>";
+}
+
+function basketMessage(){
+if(!cart.size)return "Hello Bharat Sweets, please share your current menu and prices.";
+const lines=[...cart.entries()].map(([id,q])=>{
+const p=products.find(x=>x.id===id);
+return `${p.name} x ${q} - ${money(p.price*q)}`;
+});
+return "Hello Bharat Sweets! I would like to enquire about these items:\n\n"+
+lines.join("\n")+"\n\nIllustrative total: "+
+money([...cart.entries()].reduce((s,[id,q])=>s+products.find(p=>p.id===id).price*q,0))+
+"\nPlease confirm actual prices and availability. Thank you!";
+}
+
+function setDrawer(open){
+document.getElementById("drawer").classList.toggle("open",open);
+document.getElementById("backdrop").classList.toggle("hidden",!open);
+document.body.style.overflow=open?"hidden":"";
+}
+
+document.getElementById("filters").addEventListener("click",e=>{
+const b=e.target.closest("[data-filter]");
+if(!b)return;
+category=b.dataset.filter;
+renderFilters();renderProducts();
+});
+
+document.getElementById("products").addEventListener("click",e=>{
+const b=e.target.closest("[data-add]");
+if(!b)return;
+cart.set(b.dataset.add,Math.min(99,(cart.get(b.dataset.add)||0)+1));
+renderCart();
+b.textContent="Added ✓";
+setTimeout(()=>{if(b.isConnected)b.textContent="+ Add"},900);
+});
+
+document.getElementById("cartItems").addEventListener("click",e=>{
+const b=e.target.closest("[data-qty]");
+if(!b)return;
+const id=b.dataset.id;
+const n=(cart.get(id)||0)+Number(b.dataset.qty);
+if(n<1)cart.delete(id);else cart.set(id,Math.min(99,n));
+renderCart();
+});
+
+document.getElementById("search").addEventListener("input",renderProducts);
+document.getElementById("sort").addEventListener("change",renderProducts);
+
+document.getElementById("openCart").onclick=()=>setDrawer(true);
+document.getElementById("closeCart").onclick=()=>setDrawer(false);
+document.getElementById("backdrop").onclick=()=>setDrawer(false);
+document.getElementById("checkout").onclick=()=>whatsapp(basketMessage());
+
+document.getElementById("floatingWhatsApp").onclick=()=>{
+whatsapp("Hello Bharat Sweets! Please share your current sweets menu, prices and availability.");
+};
+
+document.getElementById("bulkForm").addEventListener("submit",e=>{
+e.preventDefault();
+const f=new FormData(e.currentTarget);
+const message=[
+"Hello Bharat Sweets, I have a bulk order enquiry.",
+"Name: "+f.get("name"),
+"Mobile: "+f.get("mobile"),
+"Occasion: "+f.get("occasion"),
+"Event date: "+(f.get("date")||"Not specified"),
+"Requirements: "+f.get("details")
+].join("\n");
+whatsapp(message);
+});
+
+document.getElementById("menuBtn").onclick=()=>{
+document.getElementById("navlinks").classList.toggle("open");
+};
+
+document.querySelectorAll(".navlinks a").forEach(a=>{
+a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open"));
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape")setDrawer(false);
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+
+renderFilters();
+renderProducts();
+renderCart();
+</script>
+</body>
+</html>
